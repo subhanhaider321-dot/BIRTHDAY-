@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 18th Birthday, Noor 💖</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Sacramento&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #ffb7c5;
+            --pastel-pink: #ffe4e1;
+            --blush-pink: #fff0f5;
+            --rose-pink: #ff69b4;
+            --deep-rose: #d87093;
+            --dark-berry: #5c0d24;
+            --glass-bg: rgba(255, 240, 245, 0.45);
+            --glass-border: rgba(255, 255, 255, 0.6);
+            --glass-shadow: 0 8px 32px 0 rgba(255, 182, 193, 0.25);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #fff0f5 0%, #ffe4e1 50%, #ffb7c5 100%);
+            background-attachment: fixed;
+            color: var(--dark-berry);
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+            cursor: default;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--blush-pink);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-pink);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--rose-pink);
+        }
+
+        /* Background Particle Canvas */
+        #particleCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Cursor Canvas */
+        #cursorCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 9999;
+            pointer-events: none;
+        }
+
+        /* Global Layout & Typography */
+        h1, h2, h3, .accent-font {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .cursive {
+            font-family: 'Sacramento', cursive;
+            font-size: 3rem;
+            color: var(--rose-pink);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+        }
+
+        section {
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 20px;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: var(--glass-shadow);
+            text-align: center;
+            max-width: 800px;
+            width: 100%;
+            margin: 20px auto;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px 0 rgba(255, 182, 193, 0.35);
+        }
+
+        /* Loader Screen */
+        #loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #ffe4e1;
+            z-index: 10000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 1s ease, visibility 1s;
+        }
+
+        #loader .heart-pulse {
+            font-size: 5rem;
+            animation: pulse 1.5s infinite;
+            filter: drop-shadow(0 0 10px rgba(255,105,180,0.5));
+        }
+
+        #loader p {
+            font-size: 1.2rem;
+            margin-top: 20px;
+            color: var(--dark-berry);
+            font-weight: 500;
+            letter-spacing: 2px;
+            animation: fadeInOut 2s infinite;
+        }
+
+        /* Floating Controls */
+        .controls-container {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 999;
+        }
+
+        .control-btn {
+            background: var(--glass-bg);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--glass-border);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: var(--glass-shadow);
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+        }
+
+        .control-btn:hover {
+            transform: scale(1.1);
+            background: var(--primary-pink);
+            color: white;
+        }
+
+        /* Ribbon/Bow Accents */
+        .ribbon-accent {
+            width: 80px;
+            height: auto;
+            margin: 0 auto 15px auto;
+            display: block;
+        }
+
+        /* --- HERO SECTION --- */
+        #hero {
+            text-align: center;
+            padding-top: 120px;
+        }
+
+        #hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--dark-berry);
+            margin-bottom: 15px;
+            text-shadow: 0 0 15px rgba(255, 182, 193, 0.6);
+            letter-spacing: 1px;
+            animation: floatText 3s ease-in-out infinite alternate;
+        }
+
+        #hero .subtitle {
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: var(--deep-rose);
+            margin-bottom: 25px;
+        }
+
+        #hero .typing-container {
+            min-height: 40px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--dark-berry);
+            margin-bottom: 25px;
+            border-right: 2px solid var(--rose-pink);
+            display: inline-block;
+            padding-right: 5px;
+            white-space: nowrap;
+            overflow: hidden;
+            animation: blinkCursor 0.8s step-end infinite;
+        }
+
+        #hero .subtext {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+            color: var(--dark-berry);
+            opacity: 0.95;
+        }
+
+        /* --- SPECIAL 18TH BIRTHDAY SECTION --- */
+        #special-18 {
+            background: transparent;
+        }
+
+        .centerpiece-18 {
+            position: relative;
+            width: 280px;
+            height: 280px;
+            margin: 0 auto 40px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .floral-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 3px dashed var(--rose-pink);
+            animation: rotateRing 20s linear infinite;
+        }
+
+        .floral-ring-decor {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+        }
+
+        .floral-ring-decor::before, .floral-ring-decor::after {
+            content: '🌸';
+            position: absolute;
+            font-size: 2rem;
+            animation: pulse 2s infinite;
+        }
+        .floral-ring-decor::before { top: -10px; left: 50%; transform: translateX(-50%); }
+        .floral-ring-decor::after { bottom: -10px; left: 50%; transform: translateX(-50%); }
+
+        .number-18 {
+            font-family: 'Playfair Display', serif;
+            font-size: 8rem;
+            font-weight: 700;
+            color: var(--dark-berry);
+            text-shadow: 0 0 20px rgba(255, 105, 180, 0.4);
+            z-index: 2;
+            position: relative;
+        }
+
+        .special-quote-list {
+            list-style: none;
+            text-align: left;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .special-quote-list li {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 18px;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .special-quote-list li span.emoji {
+            position: absolute;
+            left: 0;
+            top: 2px;
+        }
+
+        /* --- MAIN LOVE LETTER SECTION --- */
+        #love-letter {
+            padding: 100px 20px;
+        }
+
+        .letter-container {
+            background: #fffcfc;
+            border: 1px solid #ffd1dc;
+            box-shadow: 0 15px 45px rgba(255, 182, 193, 0.2);
+            padding: 50px;
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+            text-align: left;
+        }
+
+        .letter-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(90deg, var(--rose-pink), var(--primary-pink));
+        }
+
+        .letter-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            line-height: 1.9;
+            color: #4a0d1b;
+            margin-bottom: 30px;
+        }
+
+        .letter-text p {
+            margin-bottom: 20px;
+        }
+
+        .letter-signature {
+            text-align: right;
+            font-family: 'Sacramento', cursive;
+            font-size: 2.5rem;
+            color: var(--rose-pink);
+            margin-top: 40px;
+        }
+
+        /* --- REASONS WHY I LOVE YOU SECTION --- */
+        .reasons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+            width: 100%;
+            margin-top: 40px;
+        }
+
+        .reason-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: var(--glass-shadow);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .reason-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            background: rgba(255, 255, 255, 0.7);
+            border-color: var(--rose-pink);
+        }
+
+        .reason-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            display: inline-block;
+            animation: pulse 2s infinite;
+        }
+
+        .reason-text {
+            font-weight: 500;
+            font-size: 1.1rem;
+            line-height: 1.5;
+            color: var(--dark-berry);
+        }
+
+        /* --- MEMORY & WISHES SECTION --- */
+        .wishes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            width: 100%;
+            margin-top: 40px;
+        }
+
+        .wish-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: var(--glass-shadow);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .wish-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.4) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.5s;
+            pointer-events: none;
+        }
+
+        .wish-card:hover::before {
+            opacity: 1;
+        }
+
+        .wish-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255, 105, 180, 0.2);
+            border-color: rgba(255, 105, 180, 0.4);
+        }
+
+        .wish-icon {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+        }
+
+        .wish-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            font-weight: 600;
+            line-height: 1.6;
+            color: var(--dark-berry);
+        }
+
+        /* --- INTERACTIVE LOVE NOTE --- */
+        #interactive-note {
+            perspective: 1000px;
+        }
+
+        .envelope-wrapper {
+            position: relative;
+            width: 320px;
+            height: 220px;
+            background-color: #ffd1dc;
+            border-radius: 0 0 15px 15px;
+            box-shadow: 0 15px 35px rgba(216, 112, 147, 0.3);
+            cursor: pointer;
+            margin-top: 40px;
+            transform-style: preserve-3d;
+            transition: transform 0.5s ease;
+        }
+
+        .envelope-wrapper.open {
+            transform: translateY(50px);
+        }
+
+        /* Flap */
+        .envelope-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            border-top: 120px solid #ffb7c5;
+            transform-origin: top;
+            transition: transform 0.4s ease-in-out 0.2s, z-index 0.2s ease-in-out 0.2s;
+            z-index: 5;
+        }
+
+        .envelope-wrapper.open::before {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        /* Pocket sides styling */
+        .envelope-pocket {
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-left: 160px solid #ffc0cb;
+            border-right: 160px solid #ffc0cb;
+            border-bottom: 110px solid #ffa07a;
+            border-top: 110px solid transparent;
+            border-radius: 0 0 15px 15px;
+            bottom: 0;
+            z-index: 4;
+            pointer-events: none;
+            opacity: 0.9;
+        }
+
+        /* The Letter Inside */
+        .envelope-letter {
+            position: absolute;
+            top: 10px;
+            left: 15px;
+            width: 290px;
+            height: 190px;
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            z-index: 3;
+            transition: transform 0.5s ease-in-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            transform-style: preserve-3d;
+        }
+
+        .envelope-wrapper.open .envelope-letter {
+            transform: translateY(-130px) scale(1.05);
+            z-index: 6;
+            height: auto;
+            min-height: 200px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .envelope-letter-content {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.05rem;
+            color: var(--dark-berry);
+            line-height: 1.6;
+            font-weight: 600;
+        }
+
+        .envelope-click-hint {
+            margin-top: 15px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--deep-rose);
+            animation: bounce 1.5s infinite;
+        }
+
+        /* --- FINAL GRAND SECTION --- */
+        #final-section {
+            text-align: center;
+            padding-bottom: 120px;
+        }
+
+        .final-title {
+            font-size: 4.5rem;
+            font-family: 'Sacramento', cursive;
+            color: var(--rose-pink);
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(255,105,180,0.3);
+        }
+
+        .final-subtitle {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--dark-berry);
+            margin-bottom: 25px;
+        }
+
+        .final-text {
+            font-size: 1.25rem;
+            line-height: 1.8;
+            max-width: 700px;
+            margin: 0 auto 40px auto;
+            color: var(--dark-berry);
+        }
+
+        .final-signature {
+            font-family: 'Sacramento', cursive;
+            font-size: 3.5rem;
+            color: var(--rose-pink);
+            margin-top: 20px;
+        }
+
+        /* Characters container styling */
+        .character-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 50px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .char-box {
+            width: 110px;
+            height: 110px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: floatChar 4s ease-in-out infinite alternate;
+        }
+
+        .char-box.bubbles {
+            animation-delay: 1s;
+        }
+
+        /* --- BEAUTIFUL INLINE SVGS FOR CHARACTERS --- */
+        /* Hello Kitty SVG Styling */
+        .kitty-svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Bubbles PPG SVG Styling */
+        .bubbles-svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes fadeInOut {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+
+        @keyframes floatText {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-8px); }
+        }
+
+        @keyframes blinkCursor {
+            from, to { border-color: transparent }
+            50% { border-color: var(--rose-pink); }
+        }
+
+        @keyframes rotateRing {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        @keyframes floatChar {
+            0% { transform: translateY(0) rotate(-3deg); }
+            100% { transform: translateY(-12px) rotate(3deg); }
+        }
+
+        /* Scroll Animation Utility */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Settings */
+        @media (max-width: 768px) {
+            #hero h1 {
+                font-size: 2.5rem;
+            }
+            .cursive {
+                font-size: 2.4rem;
+            }
+            .number-18 {
+                font-size: 6rem;
+            }
+            .centerpiece-18 {
+                width: 220px;
+                height: 220px;
+            }
+            .final-title {
+                font-size: 3.5rem;
+            }
+            .final-subtitle {
+                font-size: 1.8rem;
+            }
+            .final-text {
+                font-size: 1.1rem;
+            }
+            .letter-container {
+                padding: 30px 20px;
+            }
+            .character-container {
+                gap: 30px;
+            }
+            .char-box {
+                width: 90px;
+                height: 90px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Canvas Backdrops -->
+    <canvas id="particleCanvas"></canvas>
+    <canvas id="cursorCanvas"></canvas>
+
+    <!-- Loader Screen -->
+    <div id="loader">
+        <div class="heart-pulse">❤️</div>
+        <p>Creating Noor's magical world...</p>
+    </div>
+
+    <!-- Floating Audio & Audio Controls -->
+    <div class="controls-container">
+        <button id="musicToggle" class="control-btn" title="Toggle Music">🎵</button>
+        <button id="scrollToTop" class="control-btn" style="display: none;" title="Scroll to Top">🌸</button>
+    </div>
+
+    <!-- --- HERO SECTION --- -->
+    <section id="hero">
+        <div class="glass-card">
+            <!-- Sweet Pink Ribbon SVG -->
+            <svg class="ribbon-accent" viewBox="0 0 100 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M15 15C30 5 40 25 50 25C60 25 70 5 85 15C95 22 92 38 82 35C72 32 60 42 50 35C40 42 28 32 18 35C8 38 5 22 15 15Z" fill="#ff69b4"/>
+                <circle cx="50" cy="27" r="7" fill="#ffb7c5" stroke="#d87093" stroke-width="2"/>
+            </svg>
+            <h1>🎂 Happy 18th Birthday Noor 🎂</h1>
+            <p class="subtitle">To the most beautiful woman in my life 💖</p>
+            <div>
+                <span class="typing-container" id="typewriter"></span>
+            </div>
+            <p class="subtext">
+                Though we're apart on your special day, know that you're always in my thoughts and prayers 🥹🌸💘✨
+            </p>
+        </div>
+    </section>
+
+    <!-- --- SPECIAL 18TH BIRTHDAY SECTION --- -->
+    <section id="special-18" class="reveal">
+        <div class="glass-card">
+            <!-- Centerpiece 18 -->
+            <div class="centerpiece-18">
+                <div class="floral-ring"></div>
+                <div class="floral-ring-decor"></div>
+                <div class="number-18">18</div>
+            </div>
+            
+            <ul class="special-quote-list">
+                <li><span class="emoji">🌸</span> Eighteen years ago, Allah blessed this world with someone truly special.</li>
+                <li><span class="emoji">💖</span> Today, my beautiful Noor turns 18.</li>
+                <li><span class="emoji">✨</span> May this new chapter of your life be filled with happiness, success, beautiful memories, and endless blessings.</li>
+                <li><span class="emoji">🌷</span> Even though miles separate us today, my heart is celebrating every moment with you.</li>
+                <li><span class="emoji">🫀</span> Happy 18th Birthday, Noor. May all your dreams come true and may your smile never fade.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- --- MAIN LOVE LETTER SECTION --- -->
+    <section id="love-letter" class="reveal">
+        <div class="letter-container max-width-wrapper" style="max-width: 800px; width:100%;">
+            <!-- Decorative Ribbon corner -->
+            <div class="letter-text">
+                <p>Happy Birthday to the one who's miles away but close to my heart 🫀🫀✨</p>
+                <p>Wishing you a day filled with joy and love 💞💞🥺🌸 even from afar.</p>
+                <p>Though we're apart on your special day, know that you're always in my thoughts and prayers 🥹🥹🌸🌸🌸💞💘💘✨✨✨🫀</p>
+                <p>Every heartbeat reminds me of you.</p>
+                <p>Every prayer carries your name.</p>
+                <p>Every dream brings me closer to you.</p>
+                <p>Distance may separate us, but nothing can separate the love I have for you.</p>
+                <p>You are my peace, my happiness, my favorite person, and the most beautiful chapter of my life.</p>
+                <p>Your smile brightens my darkest days, and your love gives meaning to every moment.</p>
+                <p>May Allah bless you with health, happiness, success, and countless reasons to smile.</p>
+                <p>I wish I could celebrate beside you today, but until that day comes, know that my heart is always with you.</p>
+                <p>Happy Birthday, my Noor. 💖🌹✨</p>
+            </div>
+            <div class="letter-signature">
+                Forever Yours,<br>
+                Subhan ❤️
+            </div>
+        </div>
+    </section>
+
+    <!-- --- REASONS WHY I LOVE YOU SECTION --- -->
+    <section id="reasons" class="reveal">
+        <h2 class="cursive" style="text-align: center; margin-bottom: 10px;">Why I Love You</h2>
+        <p style="text-align: center; font-weight: 500; margin-bottom: 30px; color: var(--deep-rose);">Every little detail that makes you, my everything.</p>
+        
+        <div class="reasons-grid">
+            <div class="reason-card">
+                <span class="reason-icon">💖</span>
+                <p class="reason-text">Your beautiful smile</p>
+            </div>
+            <div class="reason-card">
+                <span class="reason-icon">🌸</span>
+                <p class="reason-text">Your caring heart</p>
+            </div>
+            <div class="reason-card">
+                <span class="reason-icon">✨</span>
+                <p class="reason-text">Your kindness</p>
+            </div>
+            <div class="reason-card">
+                <span class="reason-icon">🫀</span>
+                <p class="reason-text">Your beautiful soul</p>
+            </div>
+            <div class="reason-card">
+                <span class="reason-icon">🌷</span>
+                <p class="reason-text">Your strength</p>
+            </div>
+            <div class="reason-card">
+                <span class="reason-icon">💕</span>
+                <p class="reason-text">The way you make life beautiful</p>
+            </div>
+            <div class="reason-card">
+                <span class="reason-icon">🥹</span>
+                <p class="reason-text">The way you stay in my thoughts every day</p>
+            </div>
+            <div class="reason-card">
+                <span class="reason-icon">💘</span>
+                <p class="reason-text">The love and happiness you bring into my life</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- MEMORY & WISHES SECTION --- -->
+    <section id="wishes" class="reveal">
+        <h2 class="cursive" style="text-align: center; margin-bottom: 10px;">My Purest Wishes For You</h2>
+        <p style="text-align: center; font-weight: 500; margin-bottom: 30px; color: var(--deep-rose);">My prayers wrapped in love.</p>
+        
+        <div class="wishes-grid">
+            <div class="wish-card">
+                <div class="wish-icon">💞</div>
+                <p class="wish-text">May your life be filled with happiness</p>
+            </div>
+            <div class="wish-card">
+                <div class="wish-icon">🌷</div>
+                <p class="wish-text">May your dreams come true</p>
+            </div>
+            <div class="wish-card">
+                <div class="wish-icon">✨</div>
+                <p class="wish-text">May Allah protect you always</p>
+            </div>
+            <div class="wish-card">
+                <div class="wish-icon">💖</div>
+                <p class="wish-text">May your smile never fade</p>
+            </div>
+            <div class="wish-card">
+                <div class="wish-icon">🫀</div>
+                <p class="wish-text">May our love grow stronger every day</p>
+            </div>
+            <div class="wish-card">
+                <div class="wish-icon">🌸</div>
+                <p class="wish-text">May every year bring you more joy and success</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- INTERACTIVE LOVE NOTE --- -->
+    <section id="interactive-note" class="reveal">
+        <h2 class="cursive" style="text-align: center; margin-bottom: 10px;">A Hidden Message For You</h2>
+        <p style="text-align: center; font-weight: 500; color: var(--deep-rose);">Click to open the pink envelope.</p>
+        
+        <div class="envelope-wrapper" id="envelope">
+            <div class="envelope-pocket"></div>
+            <div class="envelope-letter">
+                <div class="envelope-letter-content">
+                    "No matter how many miles separate us, you'll always be the closest person to my heart."
+                </div>
+            </div>
+        </div>
+        <div class="envelope-click-hint" id="envelopeHint">Click me! 💖</div>
+    </section>
+
+    <!-- --- FINAL GRAND SECTION --- -->
+    <section id="final-section" class="reveal">
+        <div class="glass-card">
+            <div class="final-title">My Noor 💖</div>
+            <div class="final-subtitle">Happy 18th Birthday 🌸🎂✨</div>
+            <p class="final-text">
+                Distance may keep us apart today, but my love, prayers, and heart will always be with you. 🫀💞
+            </p>
+
+            <div class="character-container">
+                <!-- Hello Kitty Custom SVG representation -->
+                <div class="char-box kitty" title="Hello Kitty">
+                    <svg class="kitty-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <ellipse cx="50" cy="55" rx="38" ry="28" fill="#ffffff" stroke="#ffb7c5" stroke-width="3"/>
+                        <path d="M18 40C15 28 28 15 32 28" fill="#ffffff" stroke="#ffb7c5" stroke-width="3"/>
+                        <path d="M82 40C85 28 72 15 68 28" fill="#ffffff" stroke="#ffb7c5" stroke-width="3"/>
+                        <ellipse cx="38" cy="52" rx="4" ry="6" fill="#333"/>
+                        <ellipse cx="62" cy="52" rx="4" ry="6" fill="#333"/>
+                        <ellipse cx="50" cy="59" rx="5" ry="3.5" fill="#fcd116"/>
+                        <path d="M22 55H8M21 59H10M22 51H9" stroke="#333" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M78 55H92M79 59H90M78 51H91" stroke="#333" stroke-width="2" stroke-linecap="round"/>
+                        <g transform="translate(62,24) rotate(15)">
+                            <circle cx="20" cy="20" r="10" fill="#ff1493"/>
+                            <circle cx="10" cy="13" r="7" fill="#ff69b4"/>
+                            <circle cx="28" cy="14" r="7" fill="#ff69b4"/>
+                            <circle cx="20" cy="20" r="4" fill="#ffffff"/>
+                        </g>
+                    </svg>
+                </div>
+                <!-- Bubbles custom SVG representation -->
+                <div class="char-box bubbles" title="Bubbles">
+                    <svg class="bubbles-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="50" cy="50" r="35" fill="#fdf5e6" stroke="#ff69b4" stroke-width="3"/>
+                        <!-- Blonde hair -->
+                        <path d="M15 42C15 15 85 15 85 42" fill="#ffd700" stroke="#ff69b4" stroke-width="2"/>
+                        <circle cx="15" cy="45" r="14" fill="#ffd700" stroke="#ff69b4" stroke-width="2"/>
+                        <circle cx="85" cy="45" r="14" fill="#ffd700" stroke="#ff69b4" stroke-width="2"/>
+                        <circle cx="20" cy="43" r="5" fill="#00bfff"/>
+                        <circle cx="80" cy="43" r="5" fill="#00bfff"/>
+                        <!-- Big beautiful eyes -->
+                        <circle cx="34" cy="56" r="13" fill="#ffffff" stroke="#111" stroke-width="3"/>
+                        <circle cx="34" cy="56" r="9" fill="#00bfff"/>
+                        <circle cx="34" cy="56" r="5" fill="#000000"/>
+                        <circle cx="37" cy="53" r="3" fill="#ffffff"/>
+                        
+                        <circle cx="66" cy="56" r="13" fill="#ffffff" stroke="#111" stroke-width="3"/>
+                        <circle cx="66" cy="56" r="9" fill="#00bfff"/>
+                        <circle cx="66" cy="56" r="5" fill="#000000"/>
+                        <circle cx="69" cy="53" r="3" fill="#ffffff"/>
+                        <!-- Smile -->
+                        <path d="M46 72C46 76 54 76 54 72" stroke="#111" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="final-signature">Forever Yours, Subhan ❤️</div>
+        </div>
+    </section>
+
+    <script>
+        // Loader controller
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            setTimeout(() => {
+                loader.style.opacity = '0';
+                setTimeout(() => loader.style.display = 'none', 1000);
+            }, 1500);
+        });
+
+        // Typing text logic
+        const typingText = "Happy Birthday to the one who's miles away but close to my heart 🫀✨";
+        const typewriterSpan = document.getElementById('typewriter');
+        let index = 0;
+
+        function type() {
+            if (index < typingText.length) {
+                typewriterSpan.textContent += typingText.charAt(index);
+                index++;
+                setTimeout(type, 85);
+            }
+        }
+        // Run typewriter once loader disappears
+        setTimeout(type, 1800);
+
+        // Interactive envelope control
+        const envelope = document.getElementById('envelope');
+        const hint = document.getElementById('envelopeHint');
+        envelope.addEventListener('click', () => {
+            envelope.classList.toggle('open');
+            if (envelope.classList.contains('open')) {
+                hint.textContent = "Close envelope 🌸";
+            } else {
+                hint.textContent = "Click me! 💖";
+            }
+        });
+
+        // Scroll reveal logic
+        const revealElements = document.querySelectorAll('.reveal');
+        const checkReveal = () => {
+            const triggerBottom = window.innerHeight * 0.85;
+            revealElements.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < triggerBottom) {
+                    el.classList.add('active');
+                }
+            });
+        };
+        window.addEventListener('scroll', checkReveal);
+        window.addEventListener('load', checkReveal);
+
+        // Scroll back to top visibility
+        const sToTopBtn = document.getElementById('scrollToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 400) {
+                sToTopBtn.style.display = 'flex';
+            } else {
+                sToTopBtn.style.display = 'none';
+            }
+        });
+        sToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Background Particle & Petal System (Rose petals, Tulip petals, Hearts, Sparkles)
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = -20 - (Math.random() * 50);
+                this.size = Math.random() * 12 + 6;
+                this.speedY = Math.random() * 1.5 + 0.8;
+                this.speedX = (Math.random() - 0.5) * 1;
+                this.type = Math.floor(Math.random() * 4); // 0: Rose, 1: Tulip, 2: Heart, 3: Sparkle
+                this.rotation = Math.random() * 360;
+                this.rotationSpeed = (Math.random() - 0.5) * 1.5;
+                this.opacity = Math.random() * 0.5 + 0.5;
+            }
+
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX + Math.sin(this.y / 30) * 0.3;
+                this.rotation += this.rotationSpeed;
+
+                if (this.y > canvas.height + 20) {
+                    this.reset();
+                }
+            }
+
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate((this.rotation * Math.PI) / 180);
+                ctx.globalAlpha = this.opacity;
+
+                if (this.type === 0) {
+                    // Soft Pink Rose Petal
+                    ctx.fillStyle = '#ff69b4';
+                    ctx.beginPath();
+                    ctx.ellipse(0, 0, this.size, this.size * 0.7, 0, 0, 2 * Math.PI);
+                    ctx.fill();
+                    // Petal fold highlight
+                    ctx.fillStyle = '#ffb7c5';
+                    ctx.beginPath();
+                    ctx.ellipse(-this.size/4, 0, this.size/2, this.size*0.4, 0, 0, 2 * Math.PI);
+                    ctx.fill();
+                } else if (this.type === 1) {
+                    // Tulip Petal (slighly teardrop style)
+                    ctx.fillStyle = '#ff8ca3';
+                    ctx.beginPath();
+                    ctx.moveTo(0, -this.size);
+                    ctx.bezierCurveTo(-this.size, -this.size/2, -this.size, this.size/2, 0, this.size);
+                    ctx.bezierCurveTo(this.size, this.size/2, this.size, -this.size/2, 0, -this.size);
+                    ctx.fill();
+                } else if (this.type === 2) {
+                    // Little Heart
+                    ctx.fillStyle = '#ff1493';
+                    ctx.beginPath();
+                    ctx.moveTo(0, 0);
+                    ctx.bezierCurveTo(-this.size/2, -this.size/2, -this.size, 0, 0, this.size);
+                    ctx.bezierCurveTo(this.size, 0, this.size/2, -this.size/2, 0, 0);
+                    ctx.fill();
+                } else {
+                    // Golden/White Sparkle Star
+                    ctx.fillStyle = '#fff9e6';
+                    ctx.beginPath();
+                    for(let i=0; i<4; i++) {
+                        ctx.lineTo(0, -this.size);
+                        ctx.lineTo(this.size/4, -this.size/4);
+                        ctx.rotate(Math.PI / 2);
+                    }
+                    ctx.closePath();
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+        }
+
+        function initParticles() {
+            const particleCount = Math.min(65, Math.floor(window.innerWidth / 15));
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+
+        initParticles();
+        animateParticles();
+
+        // Cursor sparkle effect
+        const cursorCanvas = document.getElementById('cursorCanvas');
+        const cCtx = cursorCanvas.getContext('2d');
+        let sparkles = [];
+
+        function resizeCursorCanvas() {
+            cursorCanvas.width = window.innerWidth;
+            cursorCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCursorCanvas);
+        resizeCursorCanvas();
+
+        class Sparkle {
+            constructor(x, y) {
+                this.x = x;
+                this.y = y;
+                this.size = Math.random() * 4 + 2;
+                this.speedX = (Math.random() - 0.5) * 2;
+                this.speedY = (Math.random() - 0.5) * 2;
+                this.life = 1.0;
+                this.decay = Math.random() * 0.03 + 0.015;
+                this.color = Math.random() > 0.5 ? '#ff69b4' : '#ffb7c5';
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                this.life -= this.decay;
+            }
+            draw() {
+                cCtx.save();
+                cCtx.globalAlpha = this.life;
+                cCtx.fillStyle = this.color;
+                cCtx.beginPath();
+                cCtx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                cCtx.fill();
+                cCtx.restore();
+            }
+        }
+
+        window.addEventListener('mousemove', (e) => {
+            for (let i = 0; i < 2; i++) {
+                sparkles.push(new Sparkle(e.clientX, e.clientY));
+            }
+        });
+
+        function animateSparkles() {
+            cCtx.clearRect(0, 0, cursorCanvas.width, cursorCanvas.height);
+            sparkles = sparkles.filter(s => s.life > 0);
+            sparkles.forEach(s => {
+                s.update();
+                s.draw();
+            });
+            requestAnimationFrame(animateSparkles);
+        }
+        animateSparkles();
+
+        // Premium Web Audio Music Box Synth (No external URL dependence)
+        const musicToggle = document.getElementById('musicToggle');
+        let audioCtx = null;
+        let isPlaying = false;
+        let melodyTimeout = null;
+
+        // Custom Music Box Synthesizer
+        function playTone(freq, duration, delay) {
+            setTimeout(() => {
+                if (!isPlaying) return;
+                
+                const osc = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
+                
+                osc.type = 'sine'; // Pure music box bell sound
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                
+                gainNode.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                // Quick attack, long beautiful bell decay
+                gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+                
+                osc.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+                
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            }, delay);
+        }
+
+        // Beautiful romantic Canon / Happy Birthday custom sequence
+        const melody = [
+            { note: 261.63, dur: 0.8 }, // C4
+            { note: 261.63, dur: 0.8 }, // C4
+            { note: 293.66, dur: 1.2 }, // D4
+            { note: 261.63, dur: 1.2 }, // C4
+            { note: 349.23, dur: 1.2 }, // F4
+            { note: 329.63, dur: 1.8 }, // E4
+
+            { note: 261.63, dur: 0.8 }, // C4
+            { note: 261.63, dur: 0.8 }, // C4
+            { note: 293.66, dur: 1.2 }, // D4
+            { note: 261.63, dur: 1.2 }, // C4
+            { note: 392.00, dur: 1.2 }, // G4
+            { note: 349.23, dur: 1.8 }, // F4
+
+            { note: 261.63, dur: 0.8 }, // C4
+            { note: 261.63, dur: 0.8 }, // C4
+            { note: 523.25, dur: 1.2 }, // C5
+            { note: 440.00, dur: 1.2 }, // A4
+            { note: 349.23, dur: 1.2 }, // F4
+            { note: 329.63, dur: 1.2 }, // E4
+            { note: 293.66, dur: 1.8 }, // D4
+
+            { note: 466.16, dur: 0.8 }, // A#4
+            { note: 466.16, dur: 0.8 }, // A#4
+            { note: 440.00, dur: 1.2 }, // A4
+            { note: 349.23, dur: 1.2 }, // F4
+            { note: 392.00, dur: 1.2 }, // G4
+            { note: 349.23, dur: 2.0 }, // F4
+        ];
+
+        let playIndex = 0;
+        function runMusicLoop() {
+            if (!isPlaying) return;
+            const current = melody[playIndex];
+            playTone(current.note, current.dur, 0);
+            
+            playIndex = (playIndex + 1) % melody.length;
+            // Cycle back with dynamic pace
+            melodyTimeout = setTimeout(runMusicLoop, current.dur * 800);
+        }
+
+        musicToggle.addEventListener('click', () => {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            
+            if (!isPlaying) {
+                isPlaying = true;
+                musicToggle.textContent = '🔊';
+                runMusicLoop();
+            } else {
+                isPlaying = false;
+                musicToggle.textContent = '🎵';
+                clearTimeout(melodyTimeout);
+            }
+        });
+    </script>
+</body>
+</html>
